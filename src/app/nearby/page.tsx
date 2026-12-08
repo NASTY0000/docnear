@@ -19,11 +19,12 @@ export default async function NearbyPage({
   const user = await requirePatient();
   const q = await searchParams;
   const loc = await getPatientLocation(user.id);
+  const outsideCoverage = Boolean(loc?.city && loc.city !== LAUNCH_CITY);
   const specialty = q.specialty || "ALL";
   const availability = (q.availability || "ALL") as "ONLINE" | "BUSY" | "OFFLINE" | "ALL";
 
   const doctors =
-    loc?.lat != null && loc?.lng != null
+    !outsideCoverage && loc?.lat != null && loc?.lng != null
       ? await listNearbyDoctors({
           lat: loc.lat,
           lng: loc.lng,
@@ -57,9 +58,9 @@ export default async function NearbyPage({
         <Disclaimer compact />
       </div>
 
-      {loc?.city && loc.city !== LAUNCH_CITY ? (
+      {outsideCoverage ? (
         <p className="mt-4 rounded-xl border border-coral-200 bg-coral-50 px-3 py-2 text-sm text-coral-900 dark:border-coral-800 dark:bg-coral-950/40 dark:text-coral-100">
-          DocNear lists doctors in Lagos first. {loc.city} is next. Emergency 112 still works anywhere.
+          Doctor discovery is currently available in Lagos. Choose a Lagos area to explore the demo.
         </p>
       ) : null}
 
@@ -73,7 +74,7 @@ export default async function NearbyPage({
         <LocationPicker currentLabel={loc?.locationLabel} />
       </div>
 
-      {loc?.lat == null ? (
+      {outsideCoverage ? null : loc?.lat == null ? (
         <p className="mt-6 text-sm">Set a location to see nearby doctors.</p>
       ) : (
         <>

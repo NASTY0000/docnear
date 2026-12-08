@@ -5,7 +5,7 @@ import Link from "next/link";
 import { registerAction } from "@/app/actions/auth";
 import { Logo } from "@/components/Logo";
 import { SPECIALTIES } from "@/lib/constants";
-import { AREA_PRESETS, LAGOS_PRESETS, LAUNCH_CITY } from "@/lib/geo";
+import { LAGOS_PRESETS, LAUNCH_CITY } from "@/lib/geo";
 
 export default function RegisterPage() {
   const [role, setRole] = useState<"PATIENT" | "DOCTOR">("PATIENT");
@@ -47,7 +47,7 @@ export default function RegisterPage() {
           <label className="label" htmlFor="presetId">{role === "DOCTOR" ? "Practice area (Lagos)" : "Your area (optional)"}</label>
           <select className="input" id="presetId" name="presetId" required={role === "DOCTOR"} defaultValue={role === "DOCTOR" ? "lagos-ikeja" : ""}>
             {role === "PATIENT" ? <option value="">Set later</option> : null}
-            {(role === "DOCTOR" ? LAGOS_PRESETS : AREA_PRESETS).map((a) => (
+            {LAGOS_PRESETS.map((a) => (
               <option key={a.id} value={a.id}>{a.label}</option>
             ))}
           </select>
@@ -70,7 +70,7 @@ export default function RegisterPage() {
               <label className="label" htmlFor="feeNaira">Consult fee (NGN)</label>
               <input className="input" id="feeNaira" name="feeNaira" type="number" min={1000} defaultValue={5000} />
             </div>
-            <p className="text-xs text-ink-700/70 dark:text-tide-400">DocNear is live in {LAUNCH_CITY}. Abuja and Port Harcourt are next.</p>
+            <p className="text-xs text-ink-700/70 dark:text-tide-400">DocNear is piloting in {LAUNCH_CITY}.</p>
             <div>
               <label className="label" htmlFor="mdcnNumber">MDCN registration number</label>
               <input className="input" id="mdcnNumber" name="mdcnNumber" required placeholder="e.g. 123456" autoComplete="off" />

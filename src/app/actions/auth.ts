@@ -80,11 +80,12 @@ export async function registerAction(_prev: unknown, formData: FormData) {
     const passwordHash = await hashPassword(parsed.password);
     const preset = parsed.presetId ? findPreset(parsed.presetId) : undefined;
 
+    if (parsed.presetId && (!preset || !isLaunchCity(preset.city))) {
+      return { error: "Choose a Lagos area." };
+    }
+
     if (parsed.role === "DOCTOR") {
       if (!preset) return { error: "Choose your practice area." };
-      if (!isLaunchCity(preset.city)) {
-        return { error: "Doctor signup is Lagos-only for now. Abuja and Port Harcourt are next." };
-      }
       if (!isValidMdcn(parsed.mdcnNumber || "")) {
         return { error: "Enter a valid MDCN registration number." };
       }

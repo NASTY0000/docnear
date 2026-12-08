@@ -33,10 +33,10 @@ describe("distance sort", () => {
     expect(sorted[0].distanceKm).toBeLessThan(sorted[1].distanceKm);
   });
 
-  it("lists nearby doctors nearest first from Ikeja", async () => {
+  it("ranks Lagos doctors by distance and excludes doctors outside Lagos", async () => {
     await makePatient();
     const near = await makeDoctor({ email: "near@test.docnear.ng", lat: 6.6052, lng: 3.3492 });
-    const far = await makeDoctor({
+    await makeDoctor({
       email: "far@test.docnear.ng",
       lat: 9.0765,
       lng: 7.4898,
@@ -50,8 +50,7 @@ describe("distance sort", () => {
       area: "Victoria Island",
     });
     const list = await listNearbyDoctors({ lat: 6.6018, lng: 3.3515 });
-    expect(list.map((d) => d.id)).toEqual([near.id, mid.id, far.id]);
+    expect(list.map((d) => d.id)).toEqual([near.id, mid.id]);
     expect(list[0].distanceKm).toBeLessThan(list[1].distanceKm);
-    expect(list[1].distanceKm).toBeLessThan(list[2].distanceKm);
   });
 });

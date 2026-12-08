@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { jwtVerify } from "jose";
 import { SESSION_COOKIE } from "@/lib/constants";
 
-const PUBLIC_EXACT = new Set(["/", "/login", "/register", "/emergency"]);
+const PUBLIC_EXACT = new Set(["/", "/login", "/register", "/emergency", "/care"]);
 const PUBLIC_PREFIX = ["/api/health", "/api/emergency"];
 
 function isPublic(pathname: string) {

@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { saveLocationAction } from "@/app/actions/location";
-import { AREA_PRESETS, CITIES, LAUNCH_CITY } from "@/lib/geo";
+import { LAGOS_PRESETS } from "@/lib/geo";
 
 type State = { error?: string; ok?: boolean } | null;
 
@@ -12,9 +12,7 @@ export function LocationPicker({
   currentLabel?: string | null;
 }) {
   const [state, action, pending] = useActionState(saveLocationAction, null as State);
-  const [city, setCity] = useState("Lagos");
   const [pin, setPin] = useState<{ lat: string; lng: string }>({ lat: "", lng: "" });
-  const areas = AREA_PRESETS.filter((a) => a.city === city);
 
   function useDevice() {
     if (!navigator.geolocation) {
@@ -28,7 +26,7 @@ export function LocationPicker({
           lng: pos.coords.longitude.toFixed(5),
         });
       },
-      () => alert("Could not read your location. Pick a city/area instead."),
+      () => alert("Could not read your location. Choose a Lagos area instead."),
       { enableHighAccuracy: true, timeout: 8000 },
     );
   }
@@ -40,25 +38,12 @@ export function LocationPicker({
         <p className="text-sm text-ink-700 dark:text-tide-300">
           {currentLabel ? `Currently: ${currentLabel}` : "Set a pin or choose a Lagos area to see nearby doctors."}
         </p>
-        {city !== LAUNCH_CITY ? (
-          <p className="mt-2 text-sm text-coral-800 dark:text-coral-200">DocNear lists doctors in Lagos first. You can still pin {city} for later.</p>
-        ) : null}
       </div>
       <form action={action} className="space-y-3">
         <div>
-          <label className="label" htmlFor="city">City</label>
-          <select id="city" className="input" value={city} onChange={(e) => setCity(e.target.value)}>
-            {CITIES.map((c) => (
-              <option key={c} value={c}>
-                {c === LAUNCH_CITY ? c : `${c} (coming next)`}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
           <label className="label" htmlFor="presetId">Area</label>
-          <select key={city} id="presetId" name="presetId" className="input" defaultValue={areas[0]?.id}>
-            {areas.map((a) => (
+          <select id="presetId" name="presetId" className="input" defaultValue={LAGOS_PRESETS[0].id}>
+            {LAGOS_PRESETS.map((a) => (
               <option key={a.id} value={a.id}>
                 {a.label}
               </option>

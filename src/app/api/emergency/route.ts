@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { listEmergency } from "@/lib/emergency";
-import { errorMessage, errorStatus } from "@/lib/errors";
+import { DomainError, errorMessage, errorStatus } from "@/lib/errors";
 
 export async function GET(req: NextRequest) {
   try {
-    const lat = Number(req.nextUrl.searchParams.get("lat"));
-    const lng = Number(req.nextUrl.searchParams.get("lng"));
-    const data = await listEmergency(lat, lng);
+    const lat = req.nextUrl.searchParams.get("lat");
+    const lng = req.nextUrl.searchParams.get("lng");
+    if (!lat?.trim() || !lng?.trim()) throw new DomainError("Provide both latitude and longitude");
+    const data = await listEmergency(Number(lat), Number(lng));
     return NextResponse.json(data);
   } catch (err) {
     return NextResponse.json({ error: errorMessage(err) }, { status: errorStatus(err) });

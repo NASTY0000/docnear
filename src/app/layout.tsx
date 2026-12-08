@@ -15,7 +15,7 @@ const sans = Manrope({
 export const metadata: Metadata = {
   title: "DocNear — Nearby doctors in Nigeria",
   description:
-    "Reach a nearby doctor fast for paid advice, or navigate to the closest emergency-capable hospital in Lagos, Abuja, and Port Harcourt.",
+    "Find nearby doctors and try the paid advice workflow in the DocNear Lagos pilot.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

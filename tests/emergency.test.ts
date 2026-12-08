@@ -8,7 +8,7 @@ describe("emergency list does not require payment", () => {
     await resetDb();
   });
 
-  it("returns hospitals and navigate links with no payment and no user session", async () => {
+  it("returns demo listings without contact or directions data, payment, or a session", async () => {
     await seedHospital();
     await prisma.hospital.create({
       data: {
@@ -34,10 +34,11 @@ describe("emergency list does not require payment", () => {
     expect(paymentsAfter).toBe(paymentsBefore);
     expect(data.hospitals).toHaveLength(1);
     expect(data.hospitals[0].name).toBe("Ikeja Community Hospital");
-    expect(data.hospitals[0].navigateUrl).toContain("destination=");
-    expect(data.hospitals[0].geoUrl).toMatch(/^geo:/);
-    expect(data.hospitals[0].phone).toBeTruthy();
+    expect(data.demo).toBe(true);
+    expect(data.hospitals[0]).not.toHaveProperty("phone");
+    expect(data.hospitals[0]).not.toHaveProperty("navigateUrl");
+    expect(data.hospitals[0]).not.toHaveProperty("lat");
     expect(data.doctors).toHaveLength(1);
-    expect(data.doctors[0].navigateUrl).toContain("maps");
+    expect(data.doctors[0]).not.toHaveProperty("navigateUrl");
   });
 });

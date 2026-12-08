@@ -110,6 +110,7 @@ export async function updateDoctorProfile(
   doctorUserId: string,
   data: {
     specialty?: string;
+    mdcnNumber?: string;
     bio?: string;
     yearsExperience?: number;
     consultFeeKobo?: number;

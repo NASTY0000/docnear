@@ -15,6 +15,7 @@ export function Nav({ user }: { user: SessionUser | null }) {
           DocNear
         </Link>
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <Link href="/care" className="btn-ghost">Find care</Link>
           <EmergencyButton />
           <ThemeToggle />
           {user ? (
